@@ -47,7 +47,7 @@ nav a.l:hover{background:rgba(255,255,255,.15)}
 </defs></svg>
 <nav><div class="wrap">
 <a class="logo" href="#topo"><svg><use href="#ball"/></svg>Vôlei Do João 23</a>
-<ul><li><a class="l" href="#sorteio">Sorteio</a></li><li><a class="l" href="#videos">Vídeos</a></li><li><a class="l" href="#eventos">Eventos</a></li><li><a class="l" href="#avisos">Avisos</a></li></ul>
+<ul><li><a class="l" href="#sorteio">Sorteio</a></li><li><a class="l" href="#videos">Vídeos</a></li><li><a class="l" href="#fotos">Fotos</a></li><li><a class="l" href="#eventos">Eventos</a></li><li><a class="l" href="#avisos">Avisos</a></li></ul>
 </div></nav>
 
 <style>
@@ -169,7 +169,7 @@ section{padding:56px 0}
 .vgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
 .tv{background:#0c1638;border-radius:22px;padding:12px;box-shadow:0 0 0 4px var(--sun)}
 .screen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;position:relative}
-.screen iframe{width:100%;height:100%;border:0;display:block}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 30% 30%,#2a5cf0,#0c1638);color:#fff;text-decoration:none}
 .play{width:84px;height:84px;border-radius:50%;background:var(--coral);display:grid;place-items:center;margin:0 auto 12px;transition:transform .2s;box-shadow:0 0 0 10px rgba(255,79,58,.25)}
 .poster:hover .play{transform:scale(1.1)}
@@ -189,6 +189,14 @@ section{padding:56px 0}
 .del.sure{background:var(--coral);border-color:var(--coral);color:#fff}
 @media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.vitem{grid-template-columns:90px minmax(0,1fr)}.vitem .del{grid-column:1/-1;justify-self:end}}
+/* Celular: a telinha ocupa a largura toda da tela, de ponta a ponta */
+@media(max-width:640px){
+  .tv{margin:0 calc(-1 * clamp(16px,3vw,32px));border-radius:0;padding:0;box-shadow:0 -4px 0 var(--sun),0 4px 0 var(--sun)}
+  .screen{border-radius:0}
+  .tvbar{padding:12px clamp(16px,3vw,32px) 14px}
+  .tvbar strong{font-size:18px}
+  .tvbar a{background:var(--sun);color:#0c1638;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:14px}
+}
 </style>
 <section id="videos"><div class="wrap">
 <div class="hd"><div><h2>Vídeos das partidas</h2><p>Cole o link do YouTube (vídeo normal, Shorts ou youtu.be) e ele entra na telinha.</p></div></div>
@@ -205,6 +213,52 @@ section{padding:56px 0}
 </div>
 </div>
 </div></section>
+
+<style>
+#fotos{background:#0c1638;color:#fff}
+#fotos .hd p{color:#cdd8ff}
+.fcount{font-family:Anton,sans-serif;font-size:22px;color:var(--sun);white-space:nowrap}
+.fform{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end;background:rgba(255,255,255,.07);border-radius:18px;padding:14px;margin-bottom:20px}
+.fform .fld{color:#fff}
+.fpick{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px dashed var(--sun);color:var(--sun);font-weight:800;cursor:pointer;white-space:nowrap}
+.fpick input{position:absolute;width:1px;height:1px;opacity:0}
+.fpick:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.fpick.ok{border-style:solid;background:var(--sun);color:#0c1638}
+.fhint{grid-column:1/-1;margin:0;font-size:14px;color:#cdd8ff}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.foto{margin:0;background:#16215a;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,210,63,.35);display:flex;flex-direction:column}
+.fimg{display:block;padding:0;border:0;background:#000;aspect-ratio:4/3;width:100%;cursor:zoom-in;overflow:hidden}
+.fimg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .35s}
+.fimg:hover img{transform:scale(1.04)}
+.foto figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px}
+.foto figcaption b{display:block;overflow-wrap:anywhere}
+.foto figcaption small{color:#cdd8ff}
+.fvazio{border:2px dashed rgba(255,255,255,.25);border-radius:18px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:#8fa0d8;padding:16px}
+#flight{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;margin:0}
+#flight::backdrop{background:rgba(5,10,30,.94)}
+#flight .fbox{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:56px 12px 16px;gap:10px}
+#flight img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px #000a}
+#flight p{margin:0;color:#fff;font-weight:700;text-align:center}
+#flight button{position:absolute;border:0;border-radius:50%;width:48px;height:48px;background:rgba(255,255,255,.15);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
+#flight button:hover{background:var(--coral)}
+#fclose{top:10px;right:12px}
+#fprev{left:10px;top:50%;transform:translateY(-50%)}
+#fnext{right:10px;top:50%;transform:translateY(-50%)}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}.fvazio{aspect-ratio:auto;min-height:120px}}
+@media(max-width:560px){.fform{grid-template-columns:minmax(0,1fr)}.fform .btn,.fpick{width:100%;justify-content:center}}
+</style>
+<section id="fotos"><div class="wrap">
+<div class="hd"><div><h2>Fotos Do Vôlei</h2><p>Até 3 fotos por vez. Cada foto some sozinha 7 dias depois de postada. Toque na foto para ver inteira.</p></div><span class="fcount" id="fcount"></span></div>
+<form class="fform" id="fform">
+<label class="fpick" id="fpick"><input id="ffile" type="file" accept="image/*" required><span id="fpickTxt">📷 Escolher foto</span></label>
+<label class="fld">Legenda (opcional)<input id="fleg" type="text" maxlength="120" placeholder="Ex.: Galera do sábado"></label>
+<button class="btn" type="submit" id="fbtn">Postar foto</button>
+<p class="fhint" id="fhint"></p>
+</form>
+<div class="fgrid" id="fgrid"><div class="fvazio">Carregando fotos...</div></div>
+</div></section>
+<dialog id="flight" aria-label="Foto ampliada"><div class="fbox"><img id="fbig" alt=""><p id="fcap"></p></div>
+<button id="fclose" type="button" aria-label="Fechar">✕</button><button id="fprev" type="button" aria-label="Foto anterior">‹</button><button id="fnext" type="button" aria-label="Próxima foto">›</button></dialog>
 
 <style>
 .egrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px}
@@ -271,14 +325,10 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--mut)}
 </div></section>
 
 <style>
-footer{background:var(--blue);color:#dfe7ff;padding:28px 0;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:#fff}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);visibility:hidden;background:#0c1638;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:50;transition:transform .3s;max-width:90vw}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #copyBox{width:100%;min-height:160px;margin-top:10px;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
 </style>
-<footer><div class="wrap"><b>Vôlei Do João 23</b><span>Sem login: o que você adiciona fica salvo neste navegador.</span></div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -310,6 +360,18 @@ const NUVEM = SUPABASE_URL && SUPABASE_KEY ? {
   },
   salvar(k, v){ return fetch('/api/dados/'+k, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(v) }) }
 };
+/* Fotos: só com o Supabase (as regras de 3 fotos e 7 dias ficam no banco: supabase-fotos.sql) */
+const FOTOS_API = SUPABASE_URL && SUPABASE_KEY ? {
+  url: SUPABASE_URL + '/rest/v1/fotos',
+  h: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+  async listar(){
+    const r = await fetch(this.url + '?select=id,img,legenda,largura,altura,criado&order=criado.desc&limit=3', { headers: this.h, cache:'no-store' });
+    if(!r.ok) throw r.status; return r.json();
+  },
+  async enviar(f){ const r = await fetch(this.url, { method:'POST', headers:{ ...this.h, Prefer:'return=minimal' }, body: JSON.stringify(f) }); if(!r.ok) throw r.status },
+  async apagar(id){ const r = await fetch(this.url + '?id=eq.' + encodeURIComponent(id), { method:'DELETE', headers: this.h }); if(!r.ok) throw r.status }
+} : null;
+
 let ONLINE = false;
 function iniciarApp(){
 /* ===== DADOS FIXOS: edite aqui para TODO MUNDO ver (até ter back end) ===== */
@@ -498,7 +560,7 @@ function renderVideos(){
   else {
     const url = 'https://www.youtube.com/watch?v=' + v.id;
     scr.innerHTML = CAN_EMBED
-      ? `<iframe src="https://www.youtube.com/embed/${esc(v.id)}?rel=0" title="${esc(v.titulo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      ? `<iframe src="https://www.youtube.com/embed/${esc(v.id)}?rel=0" title="${esc(v.titulo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`
       : `<a class="poster" href="${url}" target="_blank" rel="noopener"><div><div class="play"></div><b>${esc(v.titulo)}</b><br><small>Toque para assistir no YouTube</small></div></a>`;
     $('#vtitle').textContent = v.titulo; $('#vlink').href = url; $('#vlink').hidden = false;
   }
@@ -580,6 +642,94 @@ $('#aform').addEventListener('submit', e => {
   S.set('avisos', avisos); e.target.reset(); renderAvisos(); toast('Aviso publicado!');
 });
 renderAvisos();
+
+/* ===== FOTOS DO VÔLEI ===== */
+let fotos = [], fAtual = 0;
+const MAX_FOTOS = 3;
+const expira = f => {
+  const ms = new Date(f.criado).getTime() + 7*864e5 - Date.now();
+  if(ms < 36e5) return 'Some em menos de 1 hora';
+  if(ms < 864e5) return 'Some em ' + Math.floor(ms/36e5) + ' h';
+  const d = Math.ceil(ms/864e5); return 'Some em ' + d + (d === 1 ? ' dia' : ' dias');
+};
+// Reduz a foto no próprio aparelho (máx. 1600 px, JPEG) para ocupar pouco espaço no banco
+async function comprimir(file){
+  const src = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src });
+    let max = 1600, q = .82;
+    for(let t = 0; t < 10; t++){
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth*s), h = Math.round(img.naturalHeight*s);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,w,h); g.drawImage(img, 0, 0, w, h);
+      const out = c.toDataURL('image/jpeg', q);
+      if(out.length < 550000) return { img: out, largura: w, altura: h };
+      if(q > .62) q -= .1; else max = Math.round(max*.8);
+    }
+    throw new Error('grande');
+  } finally { URL.revokeObjectURL(src) }
+}
+function renderFotos(){
+  $('#fcount').textContent = FOTOS_API ? `${fotos.length} de ${MAX_FOTOS}` : '';
+  $('#fhint').textContent = fotos.length >= MAX_FOTOS ? 'Já tem 3 fotos: ao postar uma nova, a mais antiga sai.' : 'A foto é ajustada automaticamente, de qualquer tamanho.';
+  const vazios = Math.max(0, MAX_FOTOS - fotos.length);
+  $('#fgrid').innerHTML = fotos.map((f, i) => `<figure class="foto">
+      <button class="fimg" type="button" data-i="${i}" aria-label="Ver foto inteira"><img src="${esc(f.img)}" alt="${esc(f.legenda || 'Foto do vôlei')}" ${f.largura ? `width="${+f.largura}" height="${+f.altura}"` : ''} loading="lazy" decoding="async"></button>
+      <figcaption><span>${f.legenda ? `<b>${esc(f.legenda)}</b>` : ''}<small>${expira(f)}</small></span><button class="del" type="button" data-del="${esc(f.id)}">Excluir</button></figcaption>
+    </figure>`).join('')
+    + Array.from({ length: vazios }, (_, i) => `<div class="fvazio">${i === 0 && !fotos.length ? 'Nenhuma foto ainda.<br>Poste a primeira!' : 'Espaço livre'}</div>`).join('');
+}
+async function carregarFotos(){
+  if(!FOTOS_API){ $('#fform').hidden = true; $('#fgrid').innerHTML = '<div class="fvazio">As fotos precisam do banco na nuvem (Supabase).</div>'; return }
+  try{ fotos = await FOTOS_API.listar(); renderFotos() }
+  catch(e){ $('#fgrid').innerHTML = '<div class="fvazio">Não consegui carregar as fotos agora.</div>' }
+}
+$('#ffile').addEventListener('change', () => {
+  const f = $('#ffile').files[0];
+  $('#fpick').classList.toggle('ok', !!f);
+  $('#fpickTxt').textContent = f ? '✓ ' + (f.name.length > 22 ? f.name.slice(0,20) + '…' : f.name) : '📷 Escolher foto';
+});
+$('#fform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const file = $('#ffile').files[0]; if(!file) return;
+  const btn = $('#fbtn'); btn.disabled = true; btn.textContent = 'Enviando...';
+  try{
+    const foto = await comprimir(file).catch(() => { throw 'formato' });
+    await FOTOS_API.enviar({ ...foto, legenda: $('#fleg').value.trim() || null });
+    e.target.reset(); $('#ffile').dispatchEvent(new Event('change'));
+    await carregarFotos(); toast('Foto postada!');
+  }catch(err){
+    toast(err === 'formato' ? 'Não consegui abrir essa foto. Tente uma JPG ou PNG.' : 'Não consegui postar a foto agora.');
+  }finally{ btn.disabled = false; btn.textContent = 'Postar foto' }
+});
+$('#fgrid').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]');
+  if(d) return sureDel(d, async () => {
+    try{ await FOTOS_API.apagar(d.dataset.del); await carregarFotos(); toast('Foto excluída') }catch(err){ toast('Não consegui excluir agora') }
+  });
+  const b = e.target.closest('.fimg'); if(b) abrirFoto(+b.dataset.i);
+});
+const dlg = $('#flight');
+function abrirFoto(i){
+  if(!fotos.length) return;
+  fAtual = (i + fotos.length) % fotos.length;
+  const f = fotos[fAtual];
+  $('#fbig').src = f.img; $('#fbig').alt = f.legenda || 'Foto do vôlei';
+  $('#fcap').textContent = [f.legenda, `${fAtual+1} de ${fotos.length}`].filter(Boolean).join(' · ');
+  $('#fprev').hidden = $('#fnext').hidden = fotos.length < 2;
+  if(!dlg.open) dlg.showModal();
+}
+$('#fclose').addEventListener('click', () => dlg.close());
+$('#fprev').addEventListener('click', () => abrirFoto(fAtual - 1));
+$('#fnext').addEventListener('click', () => abrirFoto(fAtual + 1));
+dlg.addEventListener('click', e => { if(e.target === dlg || e.target.classList.contains('fbox')) dlg.close() });
+dlg.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') abrirFoto(fAtual - 1); if(e.key === 'ArrowRight') abrirFoto(fAtual + 1) });
+let toqueX = null; // arrastar para o lado no celular troca a foto
+dlg.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX }, { passive:true });
+dlg.addEventListener('touchend', e => { if(toqueX === null) return; const dx = e.changedTouches[0].clientX - toqueX; toqueX = null; if(Math.abs(dx) > 50) abrirFoto(fAtual + (dx < 0 ? 1 : -1)) });
+carregarFotos();
+setInterval(() => { if(fotos.length) renderFotos() }, 60000);
 
 /* ===== FUNDO ANIMADO: bolas de vôlei ===== */
 const cv = $('#bg'), ctx = cv.getContext('2d');
