@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vôlei Do João 23</title>
+<meta name="claude:search" content="Site de um grupo de vôlei com fundo esportivo animado: bolas de vôlei voando e jogadores pulando na rede. Tem sorteio automático de times equilibrados por nota, dividindo as mulheres igualmente, galeria de vídeos do YouTube com telinha de play, agenda de eventos como dias de vôlei e amigo doce, e mural de avisos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#1546d1;--blue2:#0f36a8;--sun:#ffd23f;--coral:#ff4f3a;--bg:light-dark(#ffffff,#0a1233);--card:light-dark(#ffffff,#121c48);--soft:light-dark(#eef3ff,#16215a);--ink:light-dark(#0c1638,#eef2ff);--mut:light-dark(#4a5578,#a9b4dc);--line:light-dark(#d6def5,#26346f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(32px,5vw,48px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;font-weight:800;background:var(--coral);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:var(--blue);}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.fld{display:grid;gap:4px;font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px;font-weight:400}
+.sample{font-size:13px;color:var(--mut)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Anton,sans-serif;font-size:24px}
+.logo svg{width:34px;height:34px;animation:spin 6s linear infinite}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+nav a.l{color:#fff;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px;display:block;white-space:nowrap}
+nav a.l:hover{background:rgba(255,255,255,.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){nav ul{margin:0;width:100%;padding-bottom:6px}}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#0c1638" stroke-width="4"/><path d="M50 3c-10 22-10 46 0 47M50 50c22 2 40 14 44 28M50 50c-14 18-34 24-45 18" fill="none" stroke="#0c1638" stroke-width="4"/><path d="M50 3c-10 22-10 46 0 47 22 2 40 14 44 28A47 47 0 0 0 50 3z" fill="#ffd23f"/><path d="M50 50c-14 18-34 24-45 18A47 47 0 0 0 94 78C90 64 72 52 50 50z" fill="#1546d1"/><circle cx="50" cy="50" r="47" fill="none" stroke="#0c1638" stroke-width="4"/></symbol>
+</defs></svg>
+<nav><div class="wrap">
+<a class="logo" href="#topo"><svg><use href="#ball"/></svg>Vôlei Do João 23</a>
+<ul><li><a class="l" href="#sorteio">Sorteio</a></li><li><a class="l" href="#videos">Vídeos</a></li><li><a class="l" href="#eventos">Eventos</a></li><li><a class="l" href="#avisos">Avisos</a></li></ul>
+</div></nav>
+
+<style>
+#topo{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+#topo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+#topo h1{font-size:clamp(44px,7.5vw,88px);color:#fff}
+#topo h1 span{color:var(--sun)}
+#topo p.lead{font-size:18px;max-width:34em;color:#dfe7ff}
+.next{background:var(--sun);color:#0c1638;border-radius:20px;padding:16px 18px;margin-top:18px;display:grid;gap:6px;max-width:440px;box-shadow:6px 6px 0 #0c1638}
+.next b{font-size:13px}.next h3{font-size:26px}
+.cd{display:flex;gap:10px;flex-wrap:wrap}.cd div{background:#0c1638;color:#fff;border-radius:12px;padding:6px 10px;text-align:center;min-width:62px}.cd strong{display:block;font-family:Anton,sans-serif;font-size:26px;line-height:1.1}.cd small{font-size:12px}
+.court{width:100%;height:auto;display:block}
+.jL{animation:jump 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.jR{animation:jump 3s ease-in-out infinite -1.5s;transform-box:fill-box;transform-origin:bottom}
+@keyframes jump{0%,100%{transform:translateY(-34px)}12%,88%{transform:translateY(0)}}
+.sh{animation:shad 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.sh.r{animation-delay:-1.5s}
+@keyframes shad{0%,100%{transform:scaleX(.6);opacity:.25}12%,88%{transform:scaleX(1);opacity:.45}}
+@media(max-width:820px){#topo .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="topo"><div class="wrap">
+<div>
+<h1>Vôlei Do <span>João 23</span></h1>
+<p class="lead">O canto oficial da galera: sorteio de times equilibrado em um clique, os vídeos das nossas partidas, a agenda dos próximos jogos e os avisos do grupo.</p>
+<div class="next" id="nextCard"></div>
+</div>
+<svg class="court" viewBox="0 0 600 380" role="img" aria-label="Dois jogadores pulando na rede e a bola indo de um lado para o outro">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5cf0"/><stop offset="1" stop-color="#1546d1"/></linearGradient></defs>
+<rect width="600" height="380" fill="url(#sky)"/>
+<circle cx="520" cy="70" r="38" fill="#ffd23f" opacity=".9"/>
+<polygon points="20,300 580,300 600,380 0,380" fill="#ff8a3d"/>
+<polygon points="40,300 560,300 575,360 25,360" fill="#ffb067" stroke="#fff" stroke-width="4"/>
+<line x1="300" y1="300" x2="300" y2="360" stroke="#fff" stroke-width="4"/>
+<rect x="296" y="150" width="8" height="160" fill="#0c1638"/>
+<rect x="160" y="150" width="280" height="56" fill="none" stroke="#0c1638" stroke-width="3"/>
+<g stroke="#0c1638" stroke-width="1" opacity=".55">
+<path d="M160 164h280M160 178h280M160 192h280"/><path d="M180 150v56M200 150v56M220 150v56M240 150v56M260 150v56M280 150v56M320 150v56M340 150v56M360 150v56M380 150v56M400 150v56M420 150v56"/></g>
+<rect x="160" y="146" width="280" height="8" fill="#fff"/>
+<ellipse class="sh" cx="150" cy="322" rx="34" ry="7" fill="#0c1638"/>
+<ellipse class="sh r" cx="450" cy="322" rx="34" ry="7" fill="#0c1638"/>
+<g class="jL">
+<path d="M138 250l-10 68M160 250l8 68" stroke="#0c1638" stroke-width="12" stroke-linecap="round"/>
+<rect x="126" y="186" width="46" height="70" rx="16" fill="#ffd23f"/>
+<text x="149" y="230" text-anchor="middle" font-family="Anton,sans-serif" font-size="24" fill="#0c1638">23</text>
+<path d="M166 196l30-58" stroke="#8a5a3c" stroke-width="11" stroke-linecap="round"/>
+<path d="M132 198l-18 40" stroke="#8a5a3c" stroke-width="11" stroke-linecap="round"/>
+<circle cx="150" cy="168" r="18" fill="#8a5a3c"/><path d="M132 162a18 18 0 0 1 36 0z" fill="#0c1638"/>
+</g>
+<g class="jR">
+<path d="M440 250l-8 68M462 250l10 68" stroke="#0c1638" stroke-width="12" stroke-linecap="round"/>
+<rect x="428" y="186" width="46" height="70" rx="16" fill="#ff4f3a"/>
+<text x="451" y="230" text-anchor="middle" font-family="Anton,sans-serif" font-size="24" fill="#fff">10</text>
+<path d="M434 196l-30-58" stroke="#e8b48f" stroke-width="11" stroke-linecap="round"/>
+<path d="M468 198l18 40" stroke="#e8b48f" stroke-width="11" stroke-linecap="round"/>
+<circle cx="450" cy="168" r="18" fill="#e8b48f"/><path d="M432 166a18 18 0 0 1 36 -4c-8-6-24-8-36 4z" fill="#5b2a12"/><path d="M466 160c10 4 12 18 6 26" stroke="#5b2a12" stroke-width="7" fill="none" stroke-linecap="round"/>
+</g>
+<g><use href="#ball" x="-17" y="-17" width="34" height="34"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite" additive="sum"/></use>
+<animateMotion dur="3s" repeatCount="indefinite" path="M196 100 Q300 -40 404 100" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".3 0 .7 1;.3 0 .7 1"/></g>
+</svg>
+</div></header>
+
+<style>
+section{padding:56px 0}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hd p{margin:6px 0 0;color:var(--mut);max-width:44em}
+#sorteio{background:var(--bg)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+#lista{width:100%;min-height:300px;resize:vertical;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--soft);color:var(--ink);font-size:15px;line-height:1.5}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700;display:flex;gap:6px;align-items:center}
+.chip.f{background:#ffe1f0;border-color:#e0408f;color:#7a0f45}
+.chip em{font-style:normal;font-size:13px;opacity:.75}
+.chip.warn{border-style:dashed;border-color:var(--coral)}
+.info{font-size:14px;color:var(--mut);margin:8px 0 0}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.team{border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--card);animation:pop .5s both}
+.team header{padding:12px 14px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.team header h3{font-size:24px}
+.team ol{margin:0;padding:10px 14px 4px 34px}
+.team li{padding:3px 0;display:flex;justify-content:space-between;gap:8px}
+.team li b.fem{color:#c2186b}
+.team .st{display:flex;gap:12px;padding:8px 14px 12px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.bar{height:8px;background:var(--soft);border-radius:4px;margin:0 14px 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+.sum{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.big{font-family:Anton,sans-serif;font-size:34px;line-height:1;color:var(--blue)}
+:root[data-theme=dark] .big{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--sun)}}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
+.reserva{margin-top:12px;font-size:15px}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sorteio"><div class="wrap">
+<div class="hd"><div><h2>Sorteio de times</h2><p>Cole a lista do grupo do jeito que ela vem do WhatsApp (nome – NOTA) e toque em <b>Sortear times</b>. O sistema equilibra as notas e divide as mulheres igualmente entre os times.</p></div></div>
+<div class="sgrid">
+<div class="panel">
+<label class="fld" for="lista">Lista de jogadores</label>
+<textarea id="lista" spellcheck="false"></textarea>
+<div class="opts">
+<label class="fld">Jogadores por time<input id="porTime" type="number" min="2" max="12" value="6" inputmode="numeric"></label>
+<label class="fld">Quem sobrar<select id="sobra"><option value="dist">Entra nos times (times maiores)</option><option value="fora">Fica de fora (últimos da lista)</option><option value="inc">Forma um time incompleto</option></select></label>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnSortear">Sortear times</button><button class="btn ghost" id="btnLimpar" type="button">Limpar lista</button></div>
+<p class="info">Toque no nome para marcar como mulher ♀ ou homem. Também dá para escrever (F) ou (M) do lado do nome na lista.</p>
+<div class="chips" id="chips"></div>
+<p class="info" id="parseInfo"></p>
+</div>
+<div>
+<div id="resultado"><div class="empty">Os times aparecem aqui depois do sorteio.</div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+#videos{background:var(--blue2);color:#fff}
+#videos .hd p{color:#cdd8ff}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
+.tv{background:#0c1638;border-radius:22px;padding:12px;box-shadow:0 0 0 4px var(--sun)}
+.screen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;position:relative}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 30% 30%,#2a5cf0,#0c1638);color:#fff;text-decoration:none}
+.play{width:84px;height:84px;border-radius:50%;background:var(--coral);display:grid;place-items:center;margin:0 auto 12px;transition:transform .2s;box-shadow:0 0 0 10px rgba(255,79,58,.25)}
+.poster:hover .play{transform:scale(1.1)}
+.play::after{content:"";border-left:28px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.tvbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px 2px;flex-wrap:wrap}
+.tvbar a{color:var(--sun);font-weight:800}
+.vform{display:grid;gap:10px;background:rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-bottom:14px}
+.vform .fld{color:#fff}
+.vlist{display:grid;gap:10px;max-height:520px;overflow:auto;padding-right:4px}
+.vitem{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:8px;cursor:pointer;border:2px solid transparent;color:#fff;text-align:left}
+.vitem.on{border-color:var(--sun)}
+.thumb{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#ff4f3a,#ffd23f);display:grid;place-items:center;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"";position:absolute;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 2px #0008)}
+.vitem small{color:#cdd8ff;display:block}
+.del{background:transparent;border:2px solid currentColor;color:inherit;border-radius:999px;min-height:36px;padding:4px 10px;font-weight:700;font-size:13px}
+.del.sure{background:var(--coral);border-color:var(--coral);color:#fff}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.vitem{grid-template-columns:90px minmax(0,1fr)}.vitem .del{grid-column:1/-1;justify-self:end}}
+</style>
+<section id="videos"><div class="wrap">
+<div class="hd"><div><h2>Vídeos das partidas</h2><p>Cole o link do YouTube (vídeo normal, Shorts ou youtu.be) e ele entra na telinha.</p></div></div>
+<div class="vgrid">
+<div class="tv"><div class="screen" id="screen"></div><div class="tvbar"><strong id="vtitle">Nenhum vídeo ainda</strong><a id="vlink" href="#" target="_blank" rel="noopener" hidden>Abrir no YouTube</a></div></div>
+<div>
+<form class="vform" id="vform">
+<label class="fld">Link do YouTube<input id="vurl" type="url" placeholder="https://youtu.be/..." required></label>
+<label class="fld">Título (opcional)<input id="vname" type="text" placeholder="Ex.: Final do sábado"></label>
+<button class="btn" type="submit">Adicionar vídeo</button>
+<p id="verr" style="margin:0;color:var(--sun);font-weight:700" hidden></p>
+</form>
+<div class="vlist" id="vlist"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.egrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px}
+.eform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.eform .w{grid-column:1/-1}
+.elist{display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px}
+.date{border-radius:14px;color:#fff;text-align:center;padding:8px 4px;background:var(--blue)}
+.date strong{display:block;font-family:Anton,sans-serif;font-size:32px;line-height:1}
+.date small{font-weight:800;font-size:13px;text-transform:uppercase}
+.ev.doce .date{background:#c2186b}.ev.festa .date{background:var(--coral)}.ev.camp .date{background:#0c1638}.ev.outro .date{background:#5a6a8a}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--soft);margin-bottom:4px}
+.ev h3{font-size:22px;font-family:"Nunito Sans",sans-serif;font-weight:800}
+.ev p{margin:2px 0;color:var(--mut);font-size:15px}
+.ev a{color:var(--coral);font-weight:800}
+details summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--mut)}
+@media(max-width:900px){.egrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.eform{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:70px minmax(0,1fr)}.ev .del{grid-column:1/-1;justify-self:end}}
+</style>
+<section id="eventos"><div class="wrap">
+<div class="hd"><div><h2>Eventos</h2><p>Próximos dias de vôlei, amigo doce, confraternizações e campeonatos. O próximo evento aparece em destaque lá no topo, com contagem regressiva.</p></div></div>
+<div class="egrid">
+<form class="panel eform" id="eform">
+<label class="fld w">Tipo<select id="etipo"><option value="volei">Dia de vôlei</option><option value="doce">Amigo doce</option><option value="festa">Confraternização</option><option value="camp">Campeonato</option><option value="outro">Outro</option></select></label>
+<label class="fld w">Título<input id="etit" type="text" placeholder="Ex.: Vôlei de sábado" required></label>
+<label class="fld">Data<input id="edata" type="date" required></label>
+<label class="fld">Hora<input id="ehora" type="time" value="16:00"></label>
+<label class="fld w">Local<input id="elocal" type="text" placeholder="Ex.: Quadra da praça"></label>
+<label class="fld w">Link (opcional)<input id="elink" type="url" placeholder="Grupo, mapa, formulário..."></label>
+<label class="fld w">Detalhes<textarea id="edesc" rows="3" placeholder="Valor, o que levar, regras do amigo doce..."></textarea></label>
+<button class="btn alt w" type="submit">Adicionar evento</button>
+</form>
+<div><div class="elist" id="elist"></div><details id="passados"><summary>Eventos que já passaram</summary><div class="elist" id="eold"></div></details></div>
+</div>
+</div></section>
+
+<style>
+#avisos{background:var(--sun);color:#0c1638}
+#avisos .hd p{color:#3a3410}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px}
+.aform{display:grid;gap:10px;background:#fff;border-radius:20px;padding:18px;box-shadow:6px 6px 0 #0c1638}
+.aform .fld input,.aform .fld select,.aform .fld textarea{background:#fff;color:#0c1638;border-color:#e3d27a}
+.alist{display:grid;gap:12px}
+.av{background:#fff;border-radius:18px;padding:14px 16px;border-left:8px solid var(--blue);display:grid;gap:4px}
+.av.imp{border-left-color:var(--coral)}
+.av .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.av .imp-t{background:var(--coral);color:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:2px 10px}
+.av p{margin:0;white-space:pre-wrap}
+.av small{color:#5a5f78}
+#avisos .sample{color:#5a5016}
+@media(max-width:900px){.agrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="avisos"><div class="wrap">
+<div class="hd"><div><h2>Avisos</h2><p>Recados do grupo: mudança de horário, quadra, mensalidade, o que for.</p></div></div>
+<div class="agrid">
+<form class="aform" id="aform">
+<label class="fld">Aviso<textarea id="atxt" rows="4" required placeholder="Escreva o recado..."></textarea></label>
+<label class="fld">Quem está avisando (opcional)<input id="aaut" type="text"></label>
+<label class="fld">Importância<select id="aimp"><option value="n">Normal</option><option value="i">Importante</option></select></label>
+<button class="btn alt" type="submit">Publicar aviso</button>
+</form>
+<div class="alist" id="alist"></div>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--blue);color:#dfe7ff;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);visibility:hidden;background:#0c1638;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:50;transition:transform .3s;max-width:90vw}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#copyBox{width:100%;min-height:160px;margin-top:10px;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+</style>
+<footer><div class="wrap"><b>Vôlei Do João 23</b><span>Sem login: o que você adiciona fica salvo neste navegador.</span></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== BANCO NA NUVEM (Supabase): cole aqui os dados do seu projeto =====
+   Supabase → Project Settings → API (ou "Data API" / "API Keys"):
+   - SUPABASE_URL: o "Project URL"   - SUPABASE_KEY: a chave "anon" ou "publishable" (pode ficar pública)
+   NUNCA cole a chave "service_role" / "secret" aqui.
+   Deixando vazio, o site usa o server.js (MySQL local), ou só o navegador. */
+const SUPABASE_URL = 'https://hhiojyeovunoxaefxarb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dlNUBg5qYRKkMSrhraTb8w_NU7I7Cq3';
+
+const NUVEM = SUPABASE_URL && SUPABASE_KEY ? {
+  h: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+  async carregar(){
+    const r = await fetch(SUPABASE_URL + '/rest/v1/dados?select=chave,valor', { headers: this.h, cache:'no-store' });
+    if(!r.ok) throw r.status;
+    return Object.fromEntries((await r.json()).map(x => [x.chave, x.valor]));
+  },
+  salvar(k, v){
+    return fetch(SUPABASE_URL + '/rest/v1/dados?on_conflict=chave', { method:'POST',
+      headers: { ...this.h, Prefer:'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ chave:k, valor:v }) });
+  }
+} : {
+  async carregar(){
+    if(!/^https?:$/.test(location.protocol)) throw 'arquivo';
+    const r = await fetch('/api/dados', { cache:'no-store' });
+    if(!r.ok) throw r.status;
+    return r.json();
+  },
+  salvar(k, v){ return fetch('/api/dados/'+k, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(v) }) }
+};
+let ONLINE = false;
+function iniciarApp(){
+/* ===== DADOS FIXOS: edite aqui para TODO MUNDO ver (até ter back end) ===== */
+const FIXOS = {
+  videos: [ /* { id:"XXXXXXXXXXX", titulo:"Final do sábado" } */ ],
+  eventos: [
+    { id:"e1", tipo:"volei", titulo:"Próximo dia de vôlei", data:"2026-12-19", hora:"16:00", local:"Quadra de sempre", link:"", desc:"Chegar 15 min antes para montar a rede.", ex:true },
+    { id:"e2", tipo:"doce", titulo:"Amigo Doce do grupo", data:"2026-12-23", hora:"19:00", local:"A definir", link:"", desc:"Valor sugerido do doce: combinar no grupo.", ex:true },
+    { id:"e3", tipo:"volei", titulo:"Vôlei de fim de ano", data:"2026-12-30", hora:"16:00", local:"Quadra de sempre", link:"", desc:"", ex:true }
+  ],
+  avisos: [
+    { id:"a1", txt:"Bem-vindos ao site do Vôlei Do João 23! Aqui ficam os times, os vídeos e a agenda do grupo.", aut:"Organização", imp:"i", t:Date.now(), ex:true }
+  ]
+};
+const LISTA_EXEMPLO = `1. Anderson - NOTA 5
+2. Balotelli  -  NOTA 5
+3. Diego  - NOTA  1
+4. Taís  -  NOTA 1,2
+5. Juan  -  NOTA 6.5
+6. ⁠Filipe  -  NOTA 0.9
+7. Sarah   -  NOTA 5
+8. Samia  -  NOTA 2
+9. ⁠Yasmin   -  NOTA 1,1
+10. ⁠Jennifer   -  NOTA 0,5
+11. Ezequiel  -  NOTA 6,5
+12. Samuel -  NOTA 5
+13. ⁠Matheus   -  NOTA 3
+14. Moisés -  NOTA 4
+15. Osvaldo  -  NOTA 4
+16. Tiago   -  NOTA 5
+17. Lídia   -  NOTA 1.5
+18. ~Lázaro -  NOTA 3
+19. ~Nathanael  -  NOTA 2`;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = {
+  get(k, d){ try{ const v = localStorage.getItem('vj23_'+k); return v ? JSON.parse(v) : d }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem('vj23_'+k, JSON.stringify(v)) }catch(e){}
+    if(!ONLINE) return; // salva também no banco (espera 600ms para não enviar a cada tecla)
+    clearTimeout(S.t[k]); S.t[k] = setTimeout(() => NUVEM.salvar(k, v)
+      .then(r => { if(!r.ok) throw 0 }).catch(() => toast('Não consegui salvar no servidor')), 600) },
+  t: {}
+};
+const uid = () => Math.random().toString(36).slice(2, 9);
+const fmt = n => (Math.round(n*100)/100).toLocaleString('pt-BR', {maximumFractionDigits:2});
+const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),2200) };
+const sureDel = (btn, fn) => { if(btn.classList.contains('sure')){ fn() } else { btn.classList.add('sure'); btn.textContent='Confirmar?'; setTimeout(()=>{ btn.classList.remove('sure'); btn.textContent='Excluir' },3000) } };
+
+/* ===== SORTEIO ===== */
+const FEM = new Set('tais sarah samia yasmin jennifer lidia raquel isabel ester rute miriam debora beatriz ingrid carol karen kelly raissa thais lais luiz?'.split(' ').filter(x=>!x.includes('?')).concat(['agnes','ruth','esther','rebeca','evelyn','ellen','michelle','nicole','rachel','lis','liz','beatrice','alice','aline','jaqueline','jacqueline','gabriele','gabrielle','daniele','danielle','tamires','mirian','miriam','abigail','dalila','noemi','sueli','nathaly','emily','ketlen','kethellen','yasmim','jasmin','isis','iris','rayane','cristiane','viviane','eliane','josiane','luciane','tatiane','simone','adriane','franciele','gisele','denise','elis','ines','raquel','carmen','helen','jamile','kamile','camile','camila']));
+const MASC_A = new Set(['luca','joshua','nicola','andrea','bortola','jona','elisa?']);
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+function guessF(name){
+  const first = norm(name).split(/\s+/)[0].replace(/[^a-z]/g,'');
+  if(FEM.has(first)) return true;
+  if(MASC_A.has(first)) return false;
+  return /a$/.test(first);
+}
+let genOver = S.get('gen', {});
+let players = [];
+
+function parse(txt){
+  const out = [];
+  txt.split(/\r?\n/).forEach(raw => {
+    let s = raw.replace(/[​-‏⁠﻿­]/g,'').trim();
+    if(!s) return;
+    s = s.replace(/^\d+\s*[.)\-:ºª]\s*/,'').replace(/^[~*•·>\-\s]+/,'').trim();
+    let g = null;
+    if(/\((f)\)|\[(f)\]|♀/i.test(s)) g = true;
+    else if(/\((m)\)|\[(m)\]|♂/i.test(s)) g = false;
+    s = s.replace(/\([fm]\)|\[[fm]\]|♀|♂/ig,'').trim();
+    const m = s.match(/^(.*?)[\s\-–—:|=]*(?:nota|n\.)?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*$/i);
+    let name, r, ok = true;
+    if(m && m[1].trim()){ name = m[1].replace(/[\s\-–—:|]+$/,'').trim(); r = parseFloat(m[2].replace(',','.')) }
+    else { name = s.replace(/[\s\-–—:|]*nota\s*$/i,'').trim(); r = 3; ok = false }
+    if(!name) return;
+    const key = norm(name);
+    const f = key in genOver ? genOver[key] : (g ?? guessF(name));
+    out.push({ name, r, f, ok, key, i: out.length });
+  });
+  return out;
+}
+function renderChips(){
+  players = parse($('#lista').value);
+  $('#chips').innerHTML = players.map((p,i)=>`<button type="button" class="chip ${p.f?'f':''} ${p.ok?'':'warn'}" data-i="${i}" title="Toque para trocar">${p.f?'♀ ':''}${esc(p.name)} <em>${fmt(p.r)}</em></button>`).join('');
+  const nf = players.filter(p=>p.f).length, bad = players.filter(p=>!p.ok).length;
+  $('#parseInfo').textContent = players.length ? `${players.length} jogadores · ${nf} mulheres · ${players.length-nf} homens` + (bad ? ` · ${bad} sem nota (contando como 3)` : '') + ' · ' + planText(players.length) : '';
+}
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  const p = players[+b.dataset.i]; genOver[p.key] = !p.f; S.set('gen', genOver); renderChips();
+});
+
+function sizes(n, per, mode){
+  per = Math.max(2, per|0);
+  let t = Math.floor(n/per);
+  if(t < 2){ const a = Math.ceil(n/2); return { caps:[a, n-a].filter(x=>x>0), out:0 } }
+  const r = n % per;
+  if(mode === 'fora') return { caps:Array(t).fill(per), out:r };
+  if(mode === 'inc') return { caps:r ? [...Array(t).fill(per), r] : Array(t).fill(per), out:0 };
+  const caps = Array(t).fill(Math.floor(n/t)); for(let i=0;i<n%t;i++) caps[i]++;
+  return { caps, out:0 };
+}
+function planText(n){
+  if(n < 2) return 'precisa de pelo menos 2 jogadores';
+  const { caps, out } = sizes(n, +$('#porTime').value, $('#sobra').value);
+  return `${caps.length} times (${caps.join(', ')} jogadores)` + (out ? ` · ${out} de fora` : '');
+}
+
+function score(T){ const a = T.map(t=>t.sum/t.p.length); return Math.max(...a) - Math.min(...a) + 0.01*a.reduce((s,x)=>s+x*x,0)/a.length - 0.01*(a.reduce((s,x)=>s+x,0)/a.length)**2 }
+function buildOnce(P, caps){
+  const T = caps.map(c => ({ c, p:[], sum:0, f:0 }));
+  const noisy = arr => arr.map(x=>({x, k:x.r + (Math.random()-.5)*1.4})).sort((a,b)=>b.k-a.k).map(o=>o.x);
+  const pick = (cands, key) => { let best = Infinity, list = []; for(const t of cands){ const v = key(t); if(v < best-1e-9){ best=v; list=[t] } else if(Math.abs(v-best)<1e-9) list.push(t) } return list[Math.floor(Math.random()*list.length)] };
+  for(const w of noisy(P.filter(x=>x.f))){ const t = pick(T.filter(t=>t.p.length<t.c), t => t.f*1000 - t.c*10 + t.sum/t.c); t.p.push(w); t.sum+=w.r; t.f++ }
+  for(const m of noisy(P.filter(x=>!x.f))){ const t = pick(T.filter(t=>t.p.length<t.c), t => t.sum/t.c + (t.p.length>=t.c-0?0:0)); t.p.push(m); t.sum+=m.r }
+  let best = score(T), improved = true, guard = 0;
+  while(improved && guard++ < 60){
+    improved = false;
+    for(let a=0;a<T.length;a++) for(let b=a+1;b<T.length;b++)
+      for(let i=0;i<T[a].p.length;i++) for(let j=0;j<T[b].p.length;j++){
+        const x = T[a].p[i], y = T[b].p[j];
+        if(x.f !== y.f || x.r === y.r) continue;
+        T[a].sum += y.r - x.r; T[b].sum += x.r - y.r;
+        const s = score(T);
+        if(s < best - 1e-9){ T[a].p[i]=y; T[b].p[j]=x; best=s; improved=true }
+        else { T[a].sum -= y.r - x.r; T[b].sum -= x.r - y.r }
+      }
+  }
+  return { T, s:best };
+}
+const CORES = [['Time Amarelo','#e0a800'],['Time Azul','#1546d1'],['Time Vermelho','#e0321f'],['Time Verde','#1c8a4a'],['Time Roxo','#6b3fd4'],['Time Laranja','#ea6a12'],['Time Rosa','#c2186b'],['Time Preto','#0c1638']];
+let lastText = '';
+function sortear(){
+  renderChips();
+  if(players.length < 2){ toast('Cole pelo menos 2 jogadores na lista'); return }
+  const { caps, out } = sizes(players.length, +$('#porTime').value, $('#sobra').value);
+  const jogam = out ? players.slice(0, players.length-out) : players;
+  const fora = out ? players.slice(players.length-out) : [];
+  const runs = []; for(let k=0;k<150;k++) runs.push(buildOnce(jogam, caps));
+  const min = Math.min(...runs.map(r=>r.s));
+  const good = runs.filter(r => r.s <= min + 0.08);
+  const { T } = good[Math.floor(Math.random()*good.length)];
+  T.forEach(t => t.p.sort((a,b)=>b.r-a.r));
+  const avgs = T.map(t=>t.sum/t.p.length), maxAvg = Math.max(...avgs, 0.01);
+  const diff = Math.max(...avgs) - Math.min(...avgs);
+  $('#resultado').innerHTML = `
+    <div class="sum"><div><div class="big">${fmt(diff)}</div><small>diferença entre a maior e a menor média</small></div>
+    <button class="btn" id="again">Sortear de novo</button><button class="btn alt" id="copy">Copiar para o WhatsApp</button></div>
+    <div class="teams">${T.map((t,i)=>{ const [nome,cor] = CORES[i%CORES.length]; return `
+      <article class="team" style="animation-delay:${i*0.08}s"><header style="background:${cor}"><h3>${nome}${i>=CORES.length?' '+(i+1):''}</h3><span>média ${fmt(avgs[i])}</span></header>
+      <ol>${t.p.map(p=>`<li><b class="${p.f?'fem':''}">${p.f?'♀ ':''}${esc(p.name)}</b><span>${fmt(p.r)}</span></li>`).join('')}</ol>
+      <div class="bar"><i style="width:${avgs[i]/maxAvg*100}%"></i></div>
+      <div class="st"><span>${t.p.length} jogadores</span><span>${t.f} ${t.f===1?'mulher':'mulheres'}</span><span>soma ${fmt(t.sum)}</span></div></article>` }).join('')}</div>
+    ${fora.length ? `<p class="reserva"><b>De fora nesta rodada:</b> ${fora.map(p=>esc(p.name)).join(', ')}</p>` : ''}`;
+  lastText = '🏐 Vôlei Do João 23 — Times sorteados\n\n' + T.map((t,i)=>`*${CORES[i%CORES.length][0]}* (média ${fmt(avgs[i])})\n` + t.p.map(p=>`- ${p.name}`).join('\n')).join('\n\n') + (fora.length ? `\n\nDe fora: ${fora.map(p=>p.name).join(', ')}` : '');
+  $('#again').onclick = sortear;
+  $('#copy').onclick = () => {
+    navigator.clipboard.writeText(lastText).then(()=>toast('Times copiados!')).catch(()=>{
+      if(!$('#copyBox')){ const ta=document.createElement('textarea'); ta.id='copyBox'; ta.readOnly=true; $('#resultado').appendChild(ta) }
+      $('#copyBox').value = lastText; $('#copyBox').select(); toast('Selecione e copie o texto abaixo');
+    });
+  };
+  S.set('lista', $('#lista').value);
+  $('#resultado').scrollIntoView({ block:'nearest' });
+}
+$('#lista').value = S.get('lista', LISTA_EXEMPLO);
+$('#lista').addEventListener('input', () => { renderChips(); S.set('lista', $('#lista').value) });
+$('#porTime').addEventListener('input', () => { renderChips(); S.set('cfg', {per:$('#porTime').value, sobra:$('#sobra').value}) });
+$('#sobra').addEventListener('change', () => { renderChips(); S.set('cfg', {per:$('#porTime').value, sobra:$('#sobra').value}) });
+$('#btnSortear').addEventListener('click', sortear);
+$('#btnLimpar').addEventListener('click', () => { $('#lista').value=''; renderChips(); S.set('lista',''); $('#lista').focus() });
+const cfg = S.get('cfg', null); if(cfg){ $('#porTime').value = cfg.per || 6; $('#sobra').value = cfg.sobra || 'dist' }
+renderChips();
+
+/* ===== VÍDEOS ===== */
+const CAN_EMBED = /^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname);
+const ytId = u => { u = u.trim(); const m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null) };
+let videos = S.get('videos', null) ?? FIXOS.videos.map(v=>({ id:v.id, titulo:v.titulo, k:uid() }));
+let atual = videos[0]?.k;
+function renderVideos(){
+  const v = videos.find(x=>x.k===atual) || videos[0];
+  const scr = $('#screen');
+  if(!v){ scr.innerHTML = `<div class="poster"><div><div class="play"></div><b>Cole o primeiro link ao lado</b></div></div>`; $('#vtitle').textContent='Nenhum vídeo ainda'; $('#vlink').hidden=true }
+  else {
+    const url = 'https://www.youtube.com/watch?v=' + v.id;
+    scr.innerHTML = CAN_EMBED
+      ? `<iframe src="https://www.youtube.com/embed/${esc(v.id)}?rel=0" title="${esc(v.titulo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      : `<a class="poster" href="${url}" target="_blank" rel="noopener"><div><div class="play"></div><b>${esc(v.titulo)}</b><br><small>Toque para assistir no YouTube</small></div></a>`;
+    $('#vtitle').textContent = v.titulo; $('#vlink').href = url; $('#vlink').hidden = false;
+  }
+  $('#vlist').innerHTML = videos.length ? videos.map(x=>`<div class="vitem ${x.k===(v&&v.k)?'on':''}" data-k="${x.k}" role="button" tabindex="0"><div class="thumb">${CAN_EMBED?`<img src="https://img.youtube.com/vi/${esc(x.id)}/mqdefault.jpg" alt="" loading="lazy">`:''}</div><div><b>${esc(x.titulo)}</b><small>youtu.be/${esc(x.id)}</small></div><button class="del" type="button" data-del="${x.k}">Excluir</button></div>`).join('') : '<p style="color:#cdd8ff;margin:0">Os vídeos adicionados aparecem aqui.</p>';
+}
+$('#vlist').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]');
+  if(d){ sureDel(d, () => { videos = videos.filter(x=>x.k!==d.dataset.del); S.set('videos', videos); renderVideos() }); return }
+  const it = e.target.closest('.vitem'); if(it){ atual = it.dataset.k; renderVideos(); $('#screen').scrollIntoView({block:'nearest'}) }
+});
+$('#vlist').addEventListener('keydown', e => { if(e.key==='Enter' && e.target.classList.contains('vitem')){ atual = e.target.dataset.k; renderVideos() } });
+$('#vform').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = ytId($('#vurl').value), err = $('#verr');
+  if(!id){ err.textContent = 'Esse link não parece ser do YouTube. Confira e cole de novo.'; err.hidden = false; return }
+  err.hidden = true;
+  const v = { id, titulo: $('#vname').value.trim() || 'Vídeo do vôlei ' + new Date().toLocaleDateString('pt-BR'), k: uid() };
+  videos.unshift(v); atual = v.k; S.set('videos', videos); e.target.reset(); renderVideos(); toast('Vídeo adicionado!');
+});
+renderVideos();
+
+/* ===== EVENTOS ===== */
+const TIPOS = { volei:'Dia de vôlei', doce:'Amigo doce', festa:'Confraternização', camp:'Campeonato', outro:'Outro' };
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+let eventos = S.get('eventos', null) ?? FIXOS.eventos;
+const when = ev => { const [y,m,d] = ev.data.split('-').map(Number); const [hh,mm] = (ev.hora||'00:00').split(':').map(Number); return new Date(y, m-1, d, hh||0, mm||0) };
+const isUp = ev => { const w = when(ev); return w.getTime() + 4*3600e3 >= Date.now() };
+function evHTML(ev){
+  const w = when(ev);
+  const safeLink = /^https?:\/\//i.test(ev.link||'') ? ev.link : '';
+  return `<article class="ev ${esc(ev.tipo)}"><div class="date"><strong>${w.getDate()}</strong><small>${MES[w.getMonth()]}</small></div>
+  <div><span class="tag">${esc(TIPOS[ev.tipo]||'Evento')}</span>${ev.ex?' <span class="sample">exemplo</span>':''}<h3>${esc(ev.titulo)}</h3>
+  <p>${w.toLocaleDateString('pt-BR',{weekday:'long'})}${ev.hora?' às '+esc(ev.hora):''}${ev.local?' · '+esc(ev.local):''}</p>
+  ${ev.desc?`<p>${esc(ev.desc)}</p>`:''}${safeLink?`<p><a href="${esc(safeLink)}" target="_blank" rel="noopener">Abrir link do evento</a></p>`:''}</div>
+  <button class="del" type="button" data-del="${esc(ev.id)}">Excluir</button></article>`;
+}
+function renderEventos(){
+  const up = eventos.filter(isUp).sort((a,b)=>when(a)-when(b));
+  const old = eventos.filter(e=>!isUp(e)).sort((a,b)=>when(b)-when(a));
+  $('#elist').innerHTML = up.length ? up.map(evHTML).join('') : '<div class="empty">Nenhum evento marcado. Adicione o próximo dia de vôlei!</div>';
+  $('#eold').innerHTML = old.map(evHTML).join('');
+  $('#passados').hidden = !old.length;
+  renderNext();
+}
+function renderNext(){
+  const nx = eventos.filter(isUp).sort((a,b)=>when(a)-when(b))[0];
+  const c = $('#nextCard');
+  if(!nx){ c.innerHTML = '<b>Próximo evento</b><h3>Nada marcado ainda</h3><a href="#eventos" style="color:#0c1638;font-weight:800">Marcar um dia de vôlei</a>'; return }
+  const ms = Math.max(0, when(nx) - Date.now());
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+  c.innerHTML = `<b>Próximo evento · ${esc(TIPOS[nx.tipo]||'Evento')}</b><h3>${esc(nx.titulo)}</h3>
+  <span>${when(nx).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}${nx.hora?' às '+esc(nx.hora):''}${nx.local?' · '+esc(nx.local):''}</span>
+  ${ms>0?`<div class="cd"><div><strong>${d}</strong><small>dias</small></div><div><strong>${h}</strong><small>horas</small></div><div><strong>${m}</strong><small>min</small></div></div>`:'<b>É agora! Bora pra quadra!</b>'}`;
+}
+const onDel = (list, getArr, setArr, key, render) => $(list).addEventListener('click', e => {
+  const d = e.target.closest('[data-del]'); if(!d) return;
+  sureDel(d, () => { setArr(getArr().filter(x=>x.id!==d.dataset.del)); S.set(key, getArr()); render() });
+});
+onDel('#elist', ()=>eventos, v=>eventos=v, 'eventos', renderEventos);
+onDel('#eold', ()=>eventos, v=>eventos=v, 'eventos', renderEventos);
+$('#eform').addEventListener('submit', e => {
+  e.preventDefault();
+  eventos.push({ id:uid(), tipo:$('#etipo').value, titulo:$('#etit').value.trim(), data:$('#edata').value, hora:$('#ehora').value, local:$('#elocal').value.trim(), link:$('#elink').value.trim(), desc:$('#edesc').value.trim() });
+  S.set('eventos', eventos); e.target.reset(); $('#ehora').value='16:00'; renderEventos(); toast('Evento adicionado!');
+});
+$('#etipo').addEventListener('change', () => { if(!$('#etit').value) $('#etit').placeholder = 'Ex.: ' + TIPOS[$('#etipo').value] });
+renderEventos(); setInterval(renderNext, 30000);
+
+/* ===== AVISOS ===== */
+let avisos = S.get('avisos', null) ?? FIXOS.avisos;
+function renderAvisos(){
+  const list = [...avisos].sort((a,b)=> (b.imp==='i') - (a.imp==='i') || b.t - a.t);
+  $('#alist').innerHTML = list.length ? list.map(a=>`<article class="av ${a.imp==='i'?'imp':''}"><div class="top">${a.imp==='i'?'<span class="imp-t">Importante</span>':'<span></span>'}<button class="del" type="button" data-del="${esc(a.id)}">Excluir</button></div><p>${esc(a.txt)}</p><small>${a.aut?esc(a.aut)+' · ':''}${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.ex?' · <span class="sample">exemplo</span>':''}</small></article>`).join('') : '<div class="empty" style="border-color:#0c1638;color:#0c1638">Sem avisos por enquanto.</div>';
+}
+onDel('#alist', ()=>avisos, v=>avisos=v, 'avisos', renderAvisos);
+$('#aform').addEventListener('submit', e => {
+  e.preventDefault();
+  avisos.push({ id:uid(), txt:$('#atxt').value.trim(), aut:$('#aaut').value.trim(), imp:$('#aimp').value, t:Date.now() });
+  S.set('avisos', avisos); e.target.reset(); renderAvisos(); toast('Aviso publicado!');
+});
+renderAvisos();
+
+/* ===== FUNDO ANIMADO: bolas de vôlei ===== */
+const cv = $('#bg'), ctx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H; const balls = [];
+const resize = () => { const dpr = Math.min(2, devicePixelRatio||1); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0) };
+resize(); addEventListener('resize', resize);
+for(let i=0;i<9;i++) balls.push({ x:Math.random()*W, y:Math.random()*H, r:14+Math.random()*26, vx:(Math.random()-.5)*1.2, vy:(Math.random()-.5)*1.2, a:Math.random()*6, va:(Math.random()-.5)*.03 });
+function drawBall(b){
+  ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.a); ctx.globalAlpha=.14;
+  ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(0,0,b.r,0,7); ctx.fill();
+  ctx.fillStyle='#1546d1'; ctx.beginPath(); ctx.arc(0,0,b.r,0.3,2.3); ctx.quadraticCurveTo(0,0,Math.cos(.3)*b.r,Math.sin(.3)*b.r); ctx.fill();
+  ctx.strokeStyle='#0c1638'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,b.r,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,-b.r); ctx.quadraticCurveTo(-b.r*.4,0,0,0); ctx.quadraticCurveTo(b.r*.6,b.r*.1,b.r*.9,b.r*.45); ctx.moveTo(0,0); ctx.quadraticCurveTo(-b.r*.3,b.r*.5,-b.r*.85,b.r*.5); ctx.stroke();
+  ctx.restore();
+}
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  for(const b of balls){
+    if(!still){ b.vy += .015; b.x += b.vx; b.y += b.vy; b.a += b.va;
+      if(b.y > H-b.r){ b.y = H-b.r; b.vy = -(1.5+Math.random()*2.2) } if(b.x<b.r||b.x>W-b.r){ b.vx*=-1; b.x=Math.max(b.r,Math.min(W-b.r,b.x)) } }
+    drawBall(b);
+  }
+  if(!still) requestAnimationFrame(frame);
+}
+frame();
+}
+
+/* ===== CARREGA OS DADOS DO BANCO (Supabase ou server.js) e depois monta a página ===== */
+(async () => {
+  try{
+    const dados = await NUVEM.carregar();
+    for(const [k, v] of Object.entries(dados)) localStorage.setItem('vj23_'+k, JSON.stringify(v));
+    ONLINE = true;
+  }catch(e){ /* sem banco: usa só o que está salvo neste navegador */ }
+  iniciarApp();
+})();
+</script>
+</body>
+</html>
